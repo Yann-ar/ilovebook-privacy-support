@@ -1,8 +1,8 @@
-# ilovebook 隐私政策与使用条款
+# iLoveBook 隐私政策与使用条款
 
 开发者／运营者：Yann
 联系邮箱：yesiyang@outlook.com
-生效日期：2026年10月4日
+生效日期：2026年11月30日
 
 - [隐私政策](https://yann-ar.github.io/ilovebook-privacy-support/privacy/)
 - [使用条款](https://yann-ar.github.io/ilovebook-privacy-support/terms/)

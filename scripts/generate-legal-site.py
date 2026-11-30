@@ -57,7 +57,7 @@ def shell(data, title, body, current=""):
     return f"""<!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>{esc(title)} · {esc(data["appName"])}</title>
-<meta name="description" content="ilovebook 的隐私政策、使用条款和联系方式。">
+<meta name="description" content="{esc(data["appName"])} 的隐私政策、使用条款和联系方式。">
 <link rel="canonical" href="{esc(public_url(data, current))}"><link rel="stylesheet" href="{esc(base)}/assets/styles.css"></head>
 <body><a class="skip" href="#main">跳到正文</a><header class="topbar"><a class="brand" href="{esc(base)}/">{esc(data["appName"])}</a><nav aria-label="法律文件">{nav}</nav></header>
 <main id="main" class="{esc(current)}">{body}</main><footer><p>开发者／运营者：{esc(data["operatorName"])} · <a href="mailto:{esc(data["supportEmail"])}">{esc(data["supportEmail"])}</a></p>
@@ -107,12 +107,12 @@ def generated_files():
     links = "".join(
         f'<a href="{esc(public_url(data, doc["id"]))}"><strong>{esc(doc["title"])} →</strong><span>{esc(doc["subtitle"])}</span></a>' for doc in data["documents"]
     )
-    home = f'<header class="hero"><p class="eyebrow">ILOVEBOOK · LEGAL</p><h1>整理藏书，安心阅读。</h1><p class="subtitle">了解 ilovebook 如何保存资料、何时联网，以及应用的使用规则。</p><span class="date">生效日期：{esc(data["effectiveDate"])}</span></header><div class="home-links">{links}</div>'
+    home = f'<header class="hero"><p class="eyebrow">{esc(data["appName"])} · LEGAL</p><h1>整理藏书，安心阅读。</h1><p class="subtitle">了解 {esc(data["appName"])} 如何保存资料、何时联网，以及应用的使用规则。</p><span class="date">生效日期：{esc(data["effectiveDate"])}</span></header><div class="home-links">{links}</div>'
     files["index.html"] = shell(data, "隐私与使用说明", home).encode("utf-8")
     for document in data["documents"]:
         files[f'{document["id"]}/index.html'] = document_page(data, document).encode("utf-8")
         files[f'{document["id"]}/index.md'] = markdown(data, document).encode("utf-8")
-    files["README.md"] = f"""# ilovebook 隐私政策与使用条款
+    files["README.md"] = f"""# {data["appName"]} 隐私政策与使用条款
 
 开发者／运营者：{data["operatorName"]}
 联系邮箱：{data["supportEmail"]}
