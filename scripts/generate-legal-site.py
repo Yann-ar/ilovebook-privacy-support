@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the app's public legal pages, or check that every mirror is current."""
+"""Generate the app's public legal pages in Chinese and English, or check that every mirror is current."""
 import argparse
 import html
 import json
@@ -8,10 +8,40 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Booka" / "LegalDocuments.json"
+SOURCE_EN = ROOT / "Booka" / "LegalDocuments.en.json"
 OUTPUT = ROOT / "PublicSite"
 if not SOURCE.exists():
     SOURCE = ROOT / "content" / "legal-documents.json"
+    SOURCE_EN = ROOT / "content" / "legal-documents.en.json"
     OUTPUT = ROOT
+
+# Page furniture around the documents. The English wording matches the app's English interface.
+COPY = {
+    "zh-Hans": {
+        "prefix": "", "switch": "English", "switchLang": "en",
+        "skip": "跳到正文", "navLabel": "法律文件",
+        "description": "{app} 的隐私政策、使用条款和联系方式。",
+        "effective": "生效日期：{date}", "glance": "一览",
+        "contactTitle": "联系与公开版本", "operator": "开发者／运营者：{name}",
+        "viewPublic": "查看公开{title}", "inAppNote": "应用内文档随当前版本提供；公开网站公布最新版本。",
+        "footerHosting": '本网站没有我们添加的广告、统计脚本或 Cookie。GitHub Pages 托管方的数据处理适用 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。',
+        "homeTitle": "隐私与使用说明", "homeHeadline": "整理藏书，安心阅读。",
+        "homeSubtitle": "了解 {app} 如何保存资料、何时联网，以及应用的使用规则。",
+        "mdBullet": "- **{title}**：{detail}", "mdContact": "联系与参考", "mdEmail": "联系邮箱：{email}", "mdPublic": "公开版本",
+    },
+    "en": {
+        "prefix": "en", "switch": "简体中文", "switchLang": "zh-Hans",
+        "skip": "Skip to content", "navLabel": "Legal documents",
+        "description": "Privacy Policy, Terms of Use, and contact details for {app}.",
+        "effective": "Effective Date: {date}", "glance": "At a Glance",
+        "contactTitle": "Contact & Online Documents", "operator": "Developer and Operator: {name}",
+        "viewPublic": "View {title} Online", "inAppNote": "The app includes the documents for this version. The latest versions are available on our website.",
+        "footerHosting": 'This site has no ads, analytics scripts, or cookies added by us. Data processing by GitHub Pages, the host, is covered by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.',
+        "homeTitle": "Privacy & Terms", "homeHeadline": "Organize your books. Read with peace of mind.",
+        "homeSubtitle": "How {app} stores your data, when it goes online, and the rules for using the app.",
+        "mdBullet": "- **{title}**: {detail}", "mdContact": "Contact and References", "mdEmail": "Email: {email}", "mdPublic": "Online version",
+    },
+}
 
 STYLES = """
 :root{color-scheme:light dark;--canvas:#f2f2f7;--surface:#fff;--ink:#17171a;--muted:#5c5c65;--line:#d8d8df;--accent:#1762c4;--soft:#eaf1fc}
@@ -48,70 +78,90 @@ def icon(kind):
 def public_url(data, kind=""):
     return data["publicSiteURL"].rstrip("/") + "/" + (kind + "/" if kind else "")
 
-def shell(data, title, body, current=""):
-    base = urlsplit(data["publicSiteURL"]).path.rstrip("/")
+def site_path(site, lang, kind=""):
+    """Root-relative link to a page of the site in the given language."""
+    root = urlsplit(site["zh-Hans"]["publicSiteURL"]).path.rstrip("/")
+    return root + "/" + "".join(part + "/" for part in (COPY[lang]["prefix"], kind) if part)
+
+def shell(site, lang, title, body, current=""):
+    data, copy = site[lang], COPY[lang]
+    root = urlsplit(site["zh-Hans"]["publicSiteURL"]).path.rstrip("/")
+    other = copy["switchLang"]
     nav = "".join(
-        f'<a href="{esc(base)}/{kind}/"' + (' aria-current="page"' if current == kind else "") +
-        f'>{esc(label)}</a>' for kind, label in [("privacy", "隐私政策"), ("terms", "使用条款")]
+        f'<a href="{esc(site_path(site, lang, doc["id"]))}"' + (' aria-current="page"' if current == doc["id"] else "") +
+        f'>{esc(doc["title"])}</a>' for doc in data["documents"]
+    ) + f'<a href="{esc(site_path(site, other, current))}" lang="{other}" hreflang="{other}">{esc(copy["switch"])}</a>'
+    alternates = "".join(
+        f'<link rel="alternate" hreflang="{code}" href="{esc(public_url(site[code], current))}">' for code in COPY
     )
     return f"""<!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>{esc(title)} · {esc(data["appName"])}</title>
-<meta name="description" content="{esc(data["appName"])} 的隐私政策、使用条款和联系方式。">
-<link rel="canonical" href="{esc(public_url(data, current))}"><link rel="stylesheet" href="{esc(base)}/assets/styles.css"></head>
-<body><a class="skip" href="#main">跳到正文</a><header class="topbar"><a class="brand" href="{esc(base)}/">{esc(data["appName"])}</a><nav aria-label="法律文件">{nav}</nav></header>
-<main id="main" class="{esc(current)}">{body}</main><footer><p>开发者／运营者：{esc(data["operatorName"])} · <a href="mailto:{esc(data["supportEmail"])}">{esc(data["supportEmail"])}</a></p>
-<p>本网站没有我们添加的广告、统计脚本或 Cookie。GitHub Pages 托管方的数据处理适用 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p></footer></body></html>
+<meta name="description" content="{esc(copy["description"].format(app=data["appName"]))}">
+<link rel="canonical" href="{esc(public_url(data, current))}">{alternates}<link rel="stylesheet" href="{esc(root)}/assets/styles.css"></head>
+<body><a class="skip" href="#main">{esc(copy["skip"])}</a><header class="topbar"><a class="brand" href="{esc(site_path(site, lang))}">{esc(data["appName"])}</a><nav aria-label="{esc(copy["navLabel"])}">{nav}</nav></header>
+<main id="main" class="{esc(current)}">{body}</main><footer><p>{esc(copy["operator"].format(name=data["operatorName"]))} · <a href="mailto:{esc(data["supportEmail"])}">{esc(data["supportEmail"])}</a></p>
+<p>{copy["footerHosting"]}</p></footer></body></html>
 """
 
-def document_page(data, document):
+def document_page(site, lang, document):
+    data, copy = site[lang], COPY[lang]
     kind = document["id"]
-    hero = f'<header class="hero"><span class="hero-mark">{icon(kind)}</span><p class="eyebrow">{esc(document["eyebrow"])}</p><h1>{esc(document["title"])}</h1><p class="subtitle">{esc(document["subtitle"])}</p><span class="date">生效日期：{esc(data["effectiveDate"])}</span></header>'
+    hero = f'<header class="hero"><span class="hero-mark">{icon(kind)}</span><p class="eyebrow">{esc(document["eyebrow"])}</p><h1>{esc(document["title"])}</h1><p class="subtitle">{esc(document["subtitle"])}</p><span class="date">{esc(copy["effective"].format(date=data["effectiveDate"]))}</span></header>'
     cards = "".join(
         f'<div class="highlight"><span class="highlight-mark" aria-hidden="true">{i:02}</span><h3>{esc(item["title"])}</h3><p>{esc(item["detail"])}</p></div>'
         for i, item in enumerate(document["highlights"], 1)
     )
-    body = hero + f'<section class="glance" aria-labelledby="glance-title"><h2 id="glance-title">一览</h2><div class="highlights">{cards}</div></section>'
+    body = hero + f'<section class="glance" aria-labelledby="glance-title"><h2 id="glance-title">{esc(copy["glance"])}</h2><div class="highlights">{cards}</div></section>'
     for i, section in enumerate(document["sections"], 1):
         paragraphs = "".join(f'<p>{esc(p)}</p>' for p in section["paragraphs"])
         bullets = "<ul>" + "".join(f'<li>{esc(b)}</li>' for b in section["bullets"]) + "</ul>" if section["bullets"] else ""
         body += f'<section class="section" aria-labelledby="section-{i}"><h2 id="section-{i}"><span class="number" aria-hidden="true">{i:02}</span>{esc(section["title"])}</h2><div class="section-body">{paragraphs}{bullets}</div></section>'
     references = "".join(f'<a href="{esc(ref["url"])}" rel="noopener noreferrer">{esc(ref["title"])} ↗</a>' for ref in data["references"])
-    body += f'<section class="contact" aria-labelledby="contact-title"><h2 id="contact-title">联系与公开版本</h2><p>开发者／运营者：{esc(data["operatorName"])}</p><a class="action" href="mailto:{esc(data["supportEmail"])}">{esc(data["supportEmail"])} <span aria-hidden="true">↗</span></a><a class="action" href="{esc(public_url(data, kind))}">查看公开{esc(document["title"])} <span aria-hidden="true">↗</span></a><p>应用内文档随当前版本提供；公开网站公布最新版本。</p><div class="references">{references}</div></section>'
-    return shell(data, document["title"], body, kind)
+    body += f'<section class="contact" aria-labelledby="contact-title"><h2 id="contact-title">{esc(copy["contactTitle"])}</h2><p>{esc(copy["operator"].format(name=data["operatorName"]))}</p><a class="action" href="mailto:{esc(data["supportEmail"])}">{esc(data["supportEmail"])} <span aria-hidden="true">↗</span></a><a class="action" href="{esc(public_url(data, kind))}">{esc(copy["viewPublic"].format(title=document["title"]))} <span aria-hidden="true">↗</span></a><p>{esc(copy["inAppNote"])}</p><div class="references">{references}</div></section>'
+    return shell(site, lang, document["title"], body, kind)
 
-def markdown(data, document):
-    lines = [f'# {data["appName"]} {document["title"]}', "", f'生效日期：{data["effectiveDate"]}', "", document["subtitle"], "", "## 一览", ""]
-    lines += [f'- **{item["title"]}**：{item["detail"]}' for item in document["highlights"]]
+def markdown(data, copy, document):
+    lines = [f'# {data["appName"]} {document["title"]}', "", copy["effective"].format(date=data["effectiveDate"]), "", document["subtitle"], "", f'## {copy["glance"]}', ""]
+    lines += [copy["mdBullet"].format(title=item["title"], detail=item["detail"]) for item in document["highlights"]]
     for i, section in enumerate(document["sections"], 1):
         lines += ["", f'## {i:02} {section["title"]}', ""]
         for paragraph in section["paragraphs"]:
             lines += [paragraph, ""]
         lines += [f'- {bullet}' for bullet in section["bullets"]]
-    lines += ["", "## 联系与参考", "", f'开发者／运营者：{data["operatorName"]}', "", f'联系邮箱：{data["supportEmail"]}', "", f'[公开版本]({public_url(data, document["id"])})', ""]
+    lines += ["", f'## {copy["mdContact"]}', "", copy["operator"].format(name=data["operatorName"]), "", copy["mdEmail"].format(email=data["supportEmail"]), "", f'[{copy["mdPublic"]}]({public_url(data, document["id"])})', ""]
     lines += [f'- [{ref["title"]}]({ref["url"]})' for ref in data["references"]]
     return "\n".join(lines) + "\n"
 
 def generated_files():
-    source_bytes = SOURCE.read_bytes()
-    data = json.loads(source_bytes)
-    if {doc["id"] for doc in data["documents"]} != {"privacy", "terms"}:
-        raise ValueError("Both privacy and terms are required.")
+    source_bytes, english_bytes = SOURCE.read_bytes(), SOURCE_EN.read_bytes()
+    site = {"zh-Hans": json.loads(source_bytes), "en": json.loads(english_bytes)}
+    data = site["zh-Hans"]
+    for lang, content in site.items():
+        if [doc["id"] for doc in content["documents"]] != [doc["id"] for doc in data["documents"]] or \
+                {doc["id"] for doc in content["documents"]} != {"privacy", "terms"}:
+            raise ValueError(f"{lang}: both privacy and terms are required, in the same order as Chinese.")
+        if content["publicSiteURL"] != data["publicSiteURL"].rstrip("/") + "/" + (COPY[lang]["prefix"] + "/" if COPY[lang]["prefix"] else ""):
+            raise ValueError(f"{lang}: publicSiteURL must be the site root plus the language folder.")
     files = {
         "content/legal-documents.json": source_bytes,
+        "content/legal-documents.en.json": english_bytes,
         "assets/styles.css": STYLES.encode("utf-8"),
         ".nojekyll": b"",
         ".gitignore": b".DS_Store\n__pycache__/\n",
         "scripts/generate-legal-site.py": Path(__file__).read_bytes(),
     }
-    links = "".join(
-        f'<a href="{esc(public_url(data, doc["id"]))}"><strong>{esc(doc["title"])} →</strong><span>{esc(doc["subtitle"])}</span></a>' for doc in data["documents"]
-    )
-    home = f'<header class="hero"><p class="eyebrow">{esc(data["appName"])} · LEGAL</p><h1>整理藏书，安心阅读。</h1><p class="subtitle">了解 {esc(data["appName"])} 如何保存资料、何时联网，以及应用的使用规则。</p><span class="date">生效日期：{esc(data["effectiveDate"])}</span></header><div class="home-links">{links}</div>'
-    files["index.html"] = shell(data, "隐私与使用说明", home).encode("utf-8")
-    for document in data["documents"]:
-        files[f'{document["id"]}/index.html'] = document_page(data, document).encode("utf-8")
-        files[f'{document["id"]}/index.md'] = markdown(data, document).encode("utf-8")
+    for lang, content in site.items():
+        copy = COPY[lang]
+        folder = copy["prefix"] + "/" if copy["prefix"] else ""
+        links = "".join(
+            f'<a href="{esc(public_url(content, doc["id"]))}"><strong>{esc(doc["title"])} →</strong><span>{esc(doc["subtitle"])}</span></a>' for doc in content["documents"]
+        )
+        home = f'<header class="hero"><p class="eyebrow">{esc(content["appName"])} · LEGAL</p><h1>{esc(copy["homeHeadline"])}</h1><p class="subtitle">{esc(copy["homeSubtitle"].format(app=content["appName"]))}</p><span class="date">{esc(copy["effective"].format(date=content["effectiveDate"]))}</span></header><div class="home-links">{links}</div>'
+        files[f"{folder}index.html"] = shell(site, lang, copy["homeTitle"], home).encode("utf-8")
+        for document in content["documents"]:
+            files[f'{folder}{document["id"]}/index.html'] = document_page(site, lang, document).encode("utf-8")
+            files[f'{folder}{document["id"]}/index.md'] = markdown(content, copy, document).encode("utf-8")
     files["README.md"] = f"""# {data["appName"]} 隐私政策与使用条款
 
 开发者／运营者：{data["operatorName"]}
@@ -122,14 +172,15 @@ def generated_files():
 - [使用条款]({public_url(data, "terms")})
 - [隐私政策 Markdown](privacy/index.md)
 - [使用条款 Markdown](terms/index.md)
+- English: [Privacy Policy]({public_url(site["en"], "privacy")}) · [Terms of Use]({public_url(site["en"], "terms")})
 
 这是独立的公开法律资料仓库，只保存正文、静态网页和生成脚本。
 
 ## 内容同步
 
-正文来源为 [content/legal-documents.json](content/legal-documents.json)。App 使用同一份 JSON 的本机副本，支持离线阅读。两端的正文、生效日期和联系方式应同时更新。
+正文来源为 [content/legal-documents.json](content/legal-documents.json)（中文）和 [content/legal-documents.en.json](content/legal-documents.en.json)（英文，生成到 en/ 目录）。App 使用同样两份 JSON 的本机副本，支持离线阅读。两端、两种语言的正文、生效日期和联系方式应同时更新。
 
-在 App 工程中，编辑 Booka/LegalDocuments.json 后运行 scripts/generate-legal-site.py，会更新 PublicSite 中的网页、Markdown 与正文副本。再把 PublicSite 的改动提交到本仓库。
+在 App 工程中，编辑 Booka/LegalDocuments.json 或 Booka/LegalDocuments.en.json 后运行 scripts/generate-legal-site.py，会更新 PublicSite 中的网页、Markdown 与正文副本。再把 PublicSite 的改动提交到本仓库。
 
 在此仓库单独工作时：
 
@@ -138,7 +189,7 @@ python3 scripts/generate-legal-site.py
 python3 scripts/generate-legal-site.py --check
 ```
 
-如果在此仓库修改正文，需要把 content/legal-documents.json 同步回 App 工程的 Booka/LegalDocuments.json 后重新构建应用。
+如果在此仓库修改正文，需要把 content/legal-documents.json 和 content/legal-documents.en.json 同步回 App 工程的 Booka/LegalDocuments.json 和 Booka/LegalDocuments.en.json 后重新构建应用。
 
 ## GitHub Pages
 

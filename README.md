@@ -8,14 +8,15 @@
 - [使用条款](https://yann-ar.github.io/ilovebook-privacy-support/terms/)
 - [隐私政策 Markdown](privacy/index.md)
 - [使用条款 Markdown](terms/index.md)
+- English: [Privacy Policy](https://yann-ar.github.io/ilovebook-privacy-support/en/privacy/) · [Terms of Use](https://yann-ar.github.io/ilovebook-privacy-support/en/terms/)
 
 这是独立的公开法律资料仓库，只保存正文、静态网页和生成脚本。
 
 ## 内容同步
 
-正文来源为 [content/legal-documents.json](content/legal-documents.json)。App 使用同一份 JSON 的本机副本，支持离线阅读。两端的正文、生效日期和联系方式应同时更新。
+正文来源为 [content/legal-documents.json](content/legal-documents.json)（中文）和 [content/legal-documents.en.json](content/legal-documents.en.json)（英文，生成到 en/ 目录）。App 使用同样两份 JSON 的本机副本，支持离线阅读。两端、两种语言的正文、生效日期和联系方式应同时更新。
 
-在 App 工程中，编辑 Booka/LegalDocuments.json 后运行 scripts/generate-legal-site.py，会更新 PublicSite 中的网页、Markdown 与正文副本。再把 PublicSite 的改动提交到本仓库。
+在 App 工程中，编辑 Booka/LegalDocuments.json 或 Booka/LegalDocuments.en.json 后运行 scripts/generate-legal-site.py，会更新 PublicSite 中的网页、Markdown 与正文副本。再把 PublicSite 的改动提交到本仓库。
 
 在此仓库单独工作时：
 
@@ -24,7 +25,7 @@ python3 scripts/generate-legal-site.py
 python3 scripts/generate-legal-site.py --check
 ```
 
-如果在此仓库修改正文，需要把 content/legal-documents.json 同步回 App 工程的 Booka/LegalDocuments.json 后重新构建应用。
+如果在此仓库修改正文，需要把 content/legal-documents.json 和 content/legal-documents.en.json 同步回 App 工程的 Booka/LegalDocuments.json 和 Booka/LegalDocuments.en.json 后重新构建应用。
 
 ## GitHub Pages
 
