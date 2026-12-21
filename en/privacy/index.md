@@ -1,14 +1,14 @@
 # iLoveBook Privacy Policy
 
-Effective Date: November 30, 2026
+Effective Date: December 21, 2026
 
-Your library and notes are stored on your device and in your own iCloud account. This policy explains online book lookup, iCloud sync, export to Calendar, the optional WeRead connection, and your choices about your data.
+Your library and notes are stored on your device and in your own iCloud account. This policy explains online book lookup, iCloud sync, export to Calendar, the optional WeRead, Kindle, and Goodreads connections, and your choices about your data.
 
 ## At a Glance
 
 - **On your device and in your iCloud**: Your library, bookshelf layouts, reading history, and highlights are stored on your device. They sync to your own iCloud account when signed in. The developer cannot see them.
 - **No ad tracking**: The app has no ads or third-party behavioral analytics SDKs.
-- **When the app goes online**: Book lookup, missing-cover downloads, iCloud sync, and connecting to WeRead each contact the service involved.
+- **When the app goes online**: Book lookup, missing-cover downloads, iCloud sync, and connecting to WeRead, Kindle, or Goodreads each contact the service involved.
 
 ## 01 Scope and Contact
 
@@ -22,9 +22,12 @@ iLoveBook helps you organize your personal book collection, arrange your bookshe
 To provide its features, iLoveBook stores data you enter, choose, or edit, and data it obtains and saves from book catalog services. The developer does not automatically receive these complete records. When your device is signed in to iCloud, most of this data syncs to your iCloud account. See Section 05.
 
 - Book details: title, author, ISBN, page count, publisher, publication year, cover, spine color and lettering style, date added, and categories.
+- EPUB files selected in Files are copied to this device. The app stores file fingerprints, reading positions, layout preferences, highlighted text, the context needed to locate a passage, and your thoughts. Removing a local file keeps your progress and notes. Keep the original file to reopen the text later.
 - Organization and display: category names and order, bookshelf layout, book and decoration positions, decoration choices, nameplate text, and interface preferences.
 - Reading data: the current book and active timer, the book and start and end times of each reading session (including sessions you add or edit), reading status and finish dates, daily goals and their history, timer mode, Calendar export preferences and mappings used to update or delete exported entries, and a random device-local identifier used to distinguish which device created each record. This identifier is unrelated to device hardware and is never sent to the developer.
 - WeRead data (only after you connect and choose to import or link a book): source book ID, title and author, book or audiobook type, cover URL, source book lists, finish status, last reading date, and import date. Linked notes also include chapter, highlighted passage, your thoughts and reviews, position in the source text, source creation date, and the time content was last fully retrieved. The connection key is stored separately in this device’s system Keychain, outside ordinary preferences and the notes database.
+- Kindle data (only after you connect and choose to import): Amazon item number (ASIN), title and author, cover URL, and last annotation date; highlighted passages, your notes, color, page or location, Amazon’s annotation ID, and the time it was read. Your Amazon sign-in is kept in this app’s web data, separate from the notes database.
+- Goodreads data (only after you connect, or choose an export file, and import): Goodreads book ID, title and series, author, ISBN, page count, publisher and year, shelves, finish date, your rating, review, and private notes, and the sync time. Your Goodreads sign-in is kept in this app’s web data.
 
 ## 03 When the App Makes Network Requests
 
@@ -33,6 +36,8 @@ Library search includes online book lookup. After you enter at least two charact
 Release builds first send your query to the developer’s book catalog service (api.jiuxueqian.xin), which looks up publicly available book information online, such as titles, authors, publication details, and covers. If that service is unreachable, returns an error, or finds no match, the app sends the same query directly from your device to NeoDB (neodb.social) and Open Library (openlibrary.org). Builds without the developer’s service configured use only these two sources. Covers come from the catalog service, Open Library Covers (covers.openlibrary.org), or image URLs supplied by the catalog results. Book lookup does not require signing in, does not use your third-party account keys or website cookies, and does not upload your full library, category names, bookshelf layout, or timers. The optional WeRead connection uses the personal key described in the next section.
 
 After you save a book or open the app, books with missing covers may be queued for limited batches of background downloads. The app uses the linked edition details or first verifies the edition by valid ISBN. Without a reliable edition match, it does not broadly search for books of the same name. Downloads fill in missing JPEG covers and do not edit titles, authors, ISBNs, publishers, publication years, page counts, or spine colors. When a download fails, the app tracks retry and cooldown state locally and may try again when appropriate.
+
+When you choose to download KingHwa OldSong or LXGW WenKai in the ebook reader’s layout panel, the app downloads that font file from the developer’s font server (fonts.jiuxueqian.xin, hosted by Cloudflare). The request contains no book, note, or account information; the developer’s font server and Cloudflare receive connection information such as the request IP address, time, and HTTP headers. Fonts are stored only on your device, are not synced with iCloud or included in device backups, and can be deleted at any time from the layout panel.
 
 The developer’s book catalog service and third-party services that your device contacts directly receive query text or resource identifiers, as well as connection information such as the request IP address, time, and HTTP headers. The developer’s service temporarily caches queries and results in memory to combine duplicate requests and reduce requests to upstream services. Third parties process and retain information they receive under their own rules.
 
@@ -46,18 +51,32 @@ When you enter the personal connection key supplied by WeRead, the app contacts 
 These requests do not pass through a developer-operated server. The feature does not modify WeRead highlights, thoughts, or shelves, and does not send retrieved notes to AI models. The network session does not persist HTTP responses or cookies from this API. Successfully retrieved notes and import source records are stored in the local database and sync with your library to your other devices when library sync is enabled. The connection key stays on the current device. Connect separately on each device. Imported covers are downloaded in image requests that do not include the key. Importing does not add to local reading time. WeRead’s own rules govern its service and access records.
 
 
-## 05 iCloud Sync
+## 05 Optional Kindle Connection
+
+When you choose to connect Kindle, the app opens the Amazon site for your region in a web view, and you sign in on Amazon’s own page. The app does not read or store the account name, password, or verification codes you enter. Once you are signed in, the app reads your Kindle notebook page (for example, read.amazon.com/notebook) inside that web view to list your annotated books and to retrieve the highlights and notes of the books you choose to import. Amazon receives the same information as when you browse its site, such as your sign-in, cookies, IP address, and request times, and handles it under its own rules.
+
+Reading happens only when you tap Connect or Sync, never in the background. These requests go directly from your device to Amazon. They do not pass through a developer-operated server, do not change your content on Amazon, and retrieved notes are not sent to AI models. The sign-in and cookies stay on the current device and are not synced, so each device signs in separately. Saved highlights and notes are stored in the local database and sync with your library to your other devices when library sync is enabled. Covers for new books are downloaded in image requests that do not include your Amazon sign-in.
+
+
+## 06 Optional Goodreads Connection
+
+When you choose to connect Goodreads, the app opens Goodreads in a web view, and you sign in on its own page. You can also sign in there with an Amazon account or Apple Account. The app does not read or store the account name, password, or verification codes you enter. Once you are signed in, the app requests the library export that Goodreads officially offers from inside that web view, waits for the file, and reads it. It reads no other pages. Goodreads receives the same information as when you browse its site, such as your sign-in, cookies, IP address, and request times, and handles it under its own rules.
+
+You choose the shelves and books for the first import. After that, the app syncs at most once a day when you open it: it adds new books from the shelves you chose and updates reading statuses and finish dates that came from Goodreads. It does not sync while the app is closed. These requests go directly from your device to Goodreads. They do not pass through a developer-operated server, do not change your content on Goodreads, and retrieved content is not sent to AI models. The sign-in and cookies stay on the current device and are not synced. Imported books and source records are stored in the local database and sync with your library when library sync is enabled. Instead of signing in, you can choose a library export file you downloaded from Goodreads yourself. The file is read only on your device.
+
+
+## 07 iCloud Sync
 
 Pro library sync requires your device to be signed in to your Apple Account with iCloud enabled. iLoveBook uses Apple CloudKit to sync your library to a private database in your own iCloud account. Apple transfers and stores this data, which counts toward your iCloud storage. It does not pass through the developer’s servers, and the developer cannot view your private database.
 
-Synced data includes book details and saved covers, categories and their order, bookcase layouts and decorations, shelf names and nameplate text, reading sessions (book, start and end time, and originating device identifier), reading status, finish dates, daily goals, and WeRead import source records and saved notes.
+Synced data includes book details and saved covers, categories and their order, bookcase layouts and decorations, shelf names and nameplate text, personal notes, ebook file fingerprints, reading progress, highlight locations, reading sessions (book, start and end time, and originating device identifier), reading status, finish dates, daily goals, WeRead import source records and saved notes, highlights and notes saved from Kindle, and import source records from Goodreads.
 
-Active timers, timer modes, Calendar export settings and mappings, WeRead connection keys, catalog lookup and cover caches, and the local copy saved before the first sync are excluded from sync.
+EPUB files, reader layout preferences, active timers, timer modes, Calendar export settings and mappings, WeRead connection keys, the Amazon and Goodreads sign-ins and their sync settings, catalog lookup and cover caches, and the local copy saved before the first sync are excluded from sync.
 
 When another device makes changes, Apple’s push service tells the app to download them without displaying a notification. iCloud is subject to the iCloud terms and privacy policy for your region. Sync pauses when storage is full or the network is unavailable. You can continue to use the app on your device.
 
 
-## 06 Exporting to Calendar
+## 08 Exporting to Calendar
 
 Calendar export is included in Pro and is off by default. When you enable it in the app’s Settings, iOS requests permission. Declining permission does not affect other features.
 
@@ -68,7 +87,7 @@ When devices sync via iCloud, each device exports only the reading sessions it r
 When you turn off Calendar export, you can keep or delete the events already written. You can revoke access in iOS Settings and manage exported events in Calendar. Deleting the Reading calendar stops export. The app does not automatically recreate it.
 
 
-## 07 Ads, Analytics, and System Permissions
+## 09 Ads, Analytics, and System Permissions
 
 The app has no ads, third-party behavioral analytics SDKs, or developer-operated analytics or crash reporting. It does not actively read advertising identifiers or build profiles for cross-app ad tracking.
 
@@ -79,7 +98,7 @@ You can choose an image for a cover with the system photo or file picker. The ap
 The app may record errors using Apple’s system logging. When you or the system choose to share diagnostics with Apple, Apple’s settings and policies apply.
 
 
-## 08 Third-Party Websites, Regions, and Email Support
+## 10 Third-Party Websites, Regions, and Email Support
 
 The public privacy policy and terms are hosted on GitHub Pages. We add no advertising, analytics scripts, or cookies to the site. GitHub may process IP addresses and access logs to provide hosting and security, subject to its privacy statement. Once you open a webpage or external link, iLoveBook does not control how that service handles data.
 
@@ -88,7 +107,7 @@ Book catalog, image, web, email, and iCloud services may use servers in differen
 When you email support, we receive your email address, message, and any attachments you choose to send. We use them only to answer your inquiry, troubleshoot, respond to data requests, or follow up as needed. Please avoid sending passwords, payment details, or unrelated personal information. We delete support messages when they are no longer needed and there is no legal requirement to keep them.
 
 
-## 09 Retention, Backups, and Deletion
+## 11 Retention, Backups, and Deletion
 
 Library data and related settings generally stay on your device until you edit or delete the relevant content or choose Delete App in iOS. Deleting a bookcase removes its arrangement, while books stay in your library. Deleting a category keeps or moves the books as indicated when you confirm. To remove an individual book, use its Delete action. When library sync is enabled, edits and deletions sync to your other devices on the same account. Deleting the app removes only the local copy. The copy in iCloud remains and can be restored after reinstalling.
 
@@ -104,8 +123,12 @@ Calendar stores the exported events. When you turn off export, you can choose to
 
 Disconnecting WeRead removes the saved key and stops requests. Previously saved notes remain available offline. Remove local notes for an individual book, or go to Settings → WeRead to clear source records, links, and notes kept by all connections. Imported books stay in your library when source records are cleared and can be deleted separately from Book Details. These actions do not delete the originals in WeRead. A replacement key creates a separate connection and does not merge notes from different connections. Keychain items may survive app deletion. If you want to remove the key before deleting the app, disconnect first. The key is stored for this device only and is accessible only while the device is unlocked.
 
+Disconnecting Kindle deletes the Amazon sign-in, cookies, and web data this app keeps on the current device and stops reading. Previously saved highlights remain available offline. Remove one book’s Kindle highlights from its notes page, or go to Settings → Kindle to clear all of them. Imported books stay in your library and can be deleted separately from Book Details. These actions do not delete the originals on Amazon.
 
-## 10 Your Choices and Data Requests
+Disconnecting Goodreads deletes the Goodreads sign-in, cookies, and web data this app keeps on the current device and stops automatic syncing. Imported books and their source records stay. Deleting a book also deletes its source record. These actions do not delete the originals on Goodreads.
+
+
+## 12 Your Choices and Data Requests
 
 You can view, change, or delete books, categories, shelf contents, and reading history in the app. You can organize books and time reading without providing a name, phone number, or email address.
 
@@ -117,8 +140,12 @@ To access, obtain, correct, or delete personal information you sent to us by ema
 
 WeRead is entirely optional. You obtain a connection key from the official page and enter it yourself. Verification accesses an overview of your notes. You can then open shelf import and choose books, audiobooks, and destination categories. Import checks for duplicate editions and preserves manually entered data for existing books. You can also link a local book to its matching WeRead edition. Opening a linked notebook or requesting a refresh retrieves that book’s highlights and thoughts. Failed or incomplete requests leave the last successfully saved content in place.
 
+Kindle is entirely optional. You choose your account’s region, which books to import, and which library book each belongs to. Highlights are not read for books you leave out.
 
-## 11 Minors, Safeguards, and Updates
+Goodreads is entirely optional. You can choose which shelves to import, leave out single books, change how books are categorized, undo books that were added automatically, and disconnect at any time.
+
+
+## 13 Minors, Safeguards, and Updates
 
 iLoveBook is a general-purpose personal library app. It is not designed specifically for children and does not request age or information about a child’s identity. Minors should use online lookup and email support with a parent or guardian and avoid submitting personal information. Contact us if you believe we have received information about a minor that we should not process.
 

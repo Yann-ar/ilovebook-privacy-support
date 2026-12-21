@@ -2,7 +2,7 @@
 
 开发者／运营者：Yann
 联系邮箱：yesiyang@outlook.com
-生效日期：2026年11月30日
+生效日期：2026年12月21日
 
 - [隐私政策](https://yann-ar.github.io/ilovebook-privacy-support/privacy/)
 - [使用条款](https://yann-ar.github.io/ilovebook-privacy-support/terms/)

@@ -1,6 +1,6 @@
 # iLoveBook Terms of Use
 
-Effective Date: November 30, 2026
+Effective Date: December 21, 2026
 
 iLoveBook is a tool for managing your personal library. These terms explain how you can use it, where book details come from, and how to look after your local data.
 
@@ -19,7 +19,7 @@ When you obtain the app through the App Store, Apple’s standard Licensed Appli
 
 ## 02 Purpose and Acceptable Use
 
-iLoveBook lets you add and edit personal library entries, organize categories, arrange shelves, look up books, fill in missing covers, track reading, and sync devices with your iCloud account. You can also export reading sessions to Calendar. The app does not currently provide full-text ebook reading, book sales, or social publishing. Your library is stored on your device and in your own iCloud account.
+iLoveBook lets you add and edit personal library entries, organize categories, arrange shelves, look up books, fill in missing covers, track reading, and sync devices with your iCloud account. You can also export reading sessions to Calendar. You can import DRM-free, reflowable EPUB files you have the right to use, read them on your device, highlight passages, and take notes. The app does not sell books or publish to social networks. Your library is stored on your device and in your own iCloud account.
 
 Use the app legally on devices you are authorized to use. Follow applicable laws, Apple’s usage rules, and the terms of third-party services.
 
@@ -31,9 +31,9 @@ Use the app legally on devices you are authorized to use. Follow applicable laws
 
 Rights in the library details and custom text you enter remain with you or the applicable rights holder. Using iLoveBook does not transfer ownership of that content to the developer. The app processes and stores it on your device to provide its features.
 
-Book titles, author information, publisher details, cover images, fonts, trademarks, and other third-party materials are subject to their corresponding rights and licenses. Viewing or saving catalog information or covers does not give you any right to publish, sell, redistribute, or otherwise use them beyond their original license. This use does not create an official partnership or endorsement between iLoveBook and WeRead, NeoDB, Open Library, or book publishers.
+Book titles, author information, publisher details, cover images, fonts, trademarks, and other third-party materials are subject to their corresponding rights and licenses. Viewing or saving catalog information or covers does not give you any right to publish, sell, redistribute, or otherwise use them beyond their original license. This use does not create an official partnership or endorsement between iLoveBook and WeRead, Amazon, Goodreads, NeoDB, Open Library, or book publishers.
 
-The app uses Nuke 13.2.0 for image loading and caching under the MIT License. The full copyright and license text are available under Open Source Licenses in Settings. The software license does not change who owns book covers or other content.
+The reader uses Readium Swift Toolkit 3.11.1 (BSD-3-Clause). Image loading and caching use Nuke 13.2.0 (MIT). The reading fonts Noto Serif SC and LXGW WenKai use the SIL Open Font License 1.1; KingHwa OldSong is licensed free for commercial use by its author, TerryWang, is not open source, and the app only provides the unmodified original file. See Open Source Licenses in Settings for copyright notices and license terms. These licenses do not grant rights to ebook text, translations, or covers.
 
 
 ## 04 Accuracy of Online Book Details and Covers
@@ -43,6 +43,10 @@ The app looks up publicly available book information online to help you organize
 Library search automatically looks up books online. The app may download missing covers after you save books or open the app. It saves only JPEG covers and does not update the ISBN, publisher, publication year, page count, or spine color in the background. For information sent, recipients, and controls, see the Privacy Policy. Third parties may limit requests, pause service, change APIs, or be unavailable in some areas. We cannot guarantee that every lookup or download succeeds. Manual entry remains available.
 
 The optional WeRead connection relies on the official personal key and API. Verify your edition and comply with WeRead’s rules. You can choose books to import from the shelf and retrieve personal highlights and thoughts. The feature does not edit the original WeRead content or export ebook text. API changes, expired keys, or access restrictions can prevent retrieval. Previously saved content stays available if a request fails. Real-time updates are not guaranteed.
+
+The optional Kindle connection reads the Kindle notebook page of your own Amazon account. Amazon does not provide a public API for this and has not endorsed the feature. Check and comply with Amazon’s terms of use. The feature does not change content on Amazon or export ebook text. A publisher’s export limit can leave some highlights without their text or cut short. Page changes, an expired sign-in, or access restrictions can prevent retrieval. Previously saved content stays available if a request fails.
+
+The optional Goodreads connection uses the library export that Goodreads offers to account holders. Goodreads has not endorsed the feature. Check and comply with Goodreads’ terms of use. Goodreads may limit how often an export can be made, in which case the app uses the last one. Page changes, an expired sign-in, or access restrictions can prevent syncing. Your existing books are not affected if a sync fails.
 
 
 ## 05 Local Data, Deletion, and Backups

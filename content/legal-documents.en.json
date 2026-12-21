@@ -2,14 +2,14 @@
   "appName": "iLoveBook",
   "operatorName": "Yann",
   "supportEmail": "yesiyang@outlook.com",
-  "effectiveDate": "November 30, 2026",
+  "effectiveDate": "December 21, 2026",
   "publicSiteURL": "https://yann-ar.github.io/ilovebook-privacy-support/en/",
   "documents": [
     {
       "id": "privacy",
       "title": "Privacy Policy",
       "eyebrow": "PRIVACY POLICY",
-      "subtitle": "Your library and notes are stored on your device and in your own iCloud account. This policy explains online book lookup, iCloud sync, export to Calendar, the optional WeRead connection, and your choices about your data.",
+      "subtitle": "Your library and notes are stored on your device and in your own iCloud account. This policy explains online book lookup, iCloud sync, export to Calendar, the optional WeRead, Kindle, and Goodreads connections, and your choices about your data.",
       "highlights": [
         {
           "systemImage": "iphone",
@@ -24,7 +24,7 @@
         {
           "systemImage": "network",
           "title": "When the app goes online",
-          "detail": "Book lookup, missing-cover downloads, iCloud sync, and connecting to WeRead each contact the service involved."
+          "detail": "Book lookup, missing-cover downloads, iCloud sync, and connecting to WeRead, Kindle, or Goodreads each contact the service involved."
         }
       ],
       "sections": [
@@ -43,9 +43,12 @@
           ],
           "bullets": [
             "Book details: title, author, ISBN, page count, publisher, publication year, cover, spine color and lettering style, date added, and categories.",
+            "EPUB files selected in Files are copied to this device. The app stores file fingerprints, reading positions, layout preferences, highlighted text, the context needed to locate a passage, and your thoughts. Removing a local file keeps your progress and notes. Keep the original file to reopen the text later.",
             "Organization and display: category names and order, bookshelf layout, book and decoration positions, decoration choices, nameplate text, and interface preferences.",
             "Reading data: the current book and active timer, the book and start and end times of each reading session (including sessions you add or edit), reading status and finish dates, daily goals and their history, timer mode, Calendar export preferences and mappings used to update or delete exported entries, and a random device-local identifier used to distinguish which device created each record. This identifier is unrelated to device hardware and is never sent to the developer.",
-            "WeRead data (only after you connect and choose to import or link a book): source book ID, title and author, book or audiobook type, cover URL, source book lists, finish status, last reading date, and import date. Linked notes also include chapter, highlighted passage, your thoughts and reviews, position in the source text, source creation date, and the time content was last fully retrieved. The connection key is stored separately in this device’s system Keychain, outside ordinary preferences and the notes database."
+            "WeRead data (only after you connect and choose to import or link a book): source book ID, title and author, book or audiobook type, cover URL, source book lists, finish status, last reading date, and import date. Linked notes also include chapter, highlighted passage, your thoughts and reviews, position in the source text, source creation date, and the time content was last fully retrieved. The connection key is stored separately in this device’s system Keychain, outside ordinary preferences and the notes database.",
+            "Kindle data (only after you connect and choose to import): Amazon item number (ASIN), title and author, cover URL, and last annotation date; highlighted passages, your notes, color, page or location, Amazon’s annotation ID, and the time it was read. Your Amazon sign-in is kept in this app’s web data, separate from the notes database.",
+            "Goodreads data (only after you connect, or choose an export file, and import): Goodreads book ID, title and series, author, ISBN, page count, publisher and year, shelves, finish date, your rating, review, and private notes, and the sync time. Your Goodreads sign-in is kept in this app’s web data."
           ]
         },
         {
@@ -54,6 +57,7 @@
             "Library search includes online book lookup. After you enter at least two characters or a valid ISBN, the app automatically sends the current query to the catalog service. The query can include a book title, author, or other text you entered. No extra confirmation is required. After scanning a book barcode, the app uses only the recognized ISBN for the same lookup. Camera images are never saved or uploaded. Selecting a result may request details and a cover for that edition.",
             "Release builds first send your query to the developer’s book catalog service (api.jiuxueqian.xin), which looks up publicly available book information online, such as titles, authors, publication details, and covers. If that service is unreachable, returns an error, or finds no match, the app sends the same query directly from your device to NeoDB (neodb.social) and Open Library (openlibrary.org). Builds without the developer’s service configured use only these two sources. Covers come from the catalog service, Open Library Covers (covers.openlibrary.org), or image URLs supplied by the catalog results. Book lookup does not require signing in, does not use your third-party account keys or website cookies, and does not upload your full library, category names, bookshelf layout, or timers. The optional WeRead connection uses the personal key described in the next section.",
             "After you save a book or open the app, books with missing covers may be queued for limited batches of background downloads. The app uses the linked edition details or first verifies the edition by valid ISBN. Without a reliable edition match, it does not broadly search for books of the same name. Downloads fill in missing JPEG covers and do not edit titles, authors, ISBNs, publishers, publication years, page counts, or spine colors. When a download fails, the app tracks retry and cooldown state locally and may try again when appropriate.",
+            "When you choose to download KingHwa OldSong or LXGW WenKai in the ebook reader’s layout panel, the app downloads that font file from the developer’s font server (fonts.jiuxueqian.xin, hosted by Cloudflare). The request contains no book, note, or account information; the developer’s font server and Cloudflare receive connection information such as the request IP address, time, and HTTP headers. Fonts are stored only on your device, are not synced with iCloud or included in device backups, and can be deleted at any time from the layout panel.",
             "The developer’s book catalog service and third-party services that your device contacts directly receive query text or resource identifiers, as well as connection information such as the request IP address, time, and HTTP headers. The developer’s service temporarily caches queries and results in memory to combine duplicate requests and reduce requests to upstream services. Third parties process and retain information they receive under their own rules.",
             "Optional iLoveBook Pro purchases are processed through Apple StoreKit. The app gets product information from Apple and checks verified transactions and subscription status on your device to show or restore your membership. The developer does not receive your payment card information or run a server to store transactions. Apple handles payment and Apple Account information under its own rules."
           ],
@@ -68,11 +72,27 @@
           "bullets": []
         },
         {
+          "title": "Optional Kindle Connection",
+          "paragraphs": [
+            "When you choose to connect Kindle, the app opens the Amazon site for your region in a web view, and you sign in on Amazon’s own page. The app does not read or store the account name, password, or verification codes you enter. Once you are signed in, the app reads your Kindle notebook page (for example, read.amazon.com/notebook) inside that web view to list your annotated books and to retrieve the highlights and notes of the books you choose to import. Amazon receives the same information as when you browse its site, such as your sign-in, cookies, IP address, and request times, and handles it under its own rules.",
+            "Reading happens only when you tap Connect or Sync, never in the background. These requests go directly from your device to Amazon. They do not pass through a developer-operated server, do not change your content on Amazon, and retrieved notes are not sent to AI models. The sign-in and cookies stay on the current device and are not synced, so each device signs in separately. Saved highlights and notes are stored in the local database and sync with your library to your other devices when library sync is enabled. Covers for new books are downloaded in image requests that do not include your Amazon sign-in."
+          ],
+          "bullets": []
+        },
+        {
+          "title": "Optional Goodreads Connection",
+          "paragraphs": [
+            "When you choose to connect Goodreads, the app opens Goodreads in a web view, and you sign in on its own page. You can also sign in there with an Amazon account or Apple Account. The app does not read or store the account name, password, or verification codes you enter. Once you are signed in, the app requests the library export that Goodreads officially offers from inside that web view, waits for the file, and reads it. It reads no other pages. Goodreads receives the same information as when you browse its site, such as your sign-in, cookies, IP address, and request times, and handles it under its own rules.",
+            "You choose the shelves and books for the first import. After that, the app syncs at most once a day when you open it: it adds new books from the shelves you chose and updates reading statuses and finish dates that came from Goodreads. It does not sync while the app is closed. These requests go directly from your device to Goodreads. They do not pass through a developer-operated server, do not change your content on Goodreads, and retrieved content is not sent to AI models. The sign-in and cookies stay on the current device and are not synced. Imported books and source records are stored in the local database and sync with your library when library sync is enabled. Instead of signing in, you can choose a library export file you downloaded from Goodreads yourself. The file is read only on your device."
+          ],
+          "bullets": []
+        },
+        {
           "title": "iCloud Sync",
           "paragraphs": [
             "Pro library sync requires your device to be signed in to your Apple Account with iCloud enabled. iLoveBook uses Apple CloudKit to sync your library to a private database in your own iCloud account. Apple transfers and stores this data, which counts toward your iCloud storage. It does not pass through the developer’s servers, and the developer cannot view your private database.",
-            "Synced data includes book details and saved covers, categories and their order, bookcase layouts and decorations, shelf names and nameplate text, reading sessions (book, start and end time, and originating device identifier), reading status, finish dates, daily goals, and WeRead import source records and saved notes.",
-            "Active timers, timer modes, Calendar export settings and mappings, WeRead connection keys, catalog lookup and cover caches, and the local copy saved before the first sync are excluded from sync.",
+            "Synced data includes book details and saved covers, categories and their order, bookcase layouts and decorations, shelf names and nameplate text, personal notes, ebook file fingerprints, reading progress, highlight locations, reading sessions (book, start and end time, and originating device identifier), reading status, finish dates, daily goals, WeRead import source records and saved notes, highlights and notes saved from Kindle, and import source records from Goodreads.",
+            "EPUB files, reader layout preferences, active timers, timer modes, Calendar export settings and mappings, WeRead connection keys, the Amazon and Goodreads sign-ins and their sync settings, catalog lookup and cover caches, and the local copy saved before the first sync are excluded from sync.",
             "When another device makes changes, Apple’s push service tells the app to download them without displaying a notification. iCloud is subject to the iCloud terms and privacy policy for your region. Sync pauses when storage is full or the network is unavailable. You can continue to use the app on your device."
           ],
           "bullets": []
@@ -115,7 +135,9 @@
             "iCloud sync holds the current library state. Accidental deletions sync to all devices. Before first syncing, the app saves a local copy of the library at that point in time. This copy does not sync and is removed when you delete the app. If you use iCloud device backups or computer backups, the system may include app data. System backups, diagnostic logs, and third-party network records may be retained under their own rules. Deleting local app data does not delete these copies. Manage them through the relevant service.",
             "The developer cannot view, recover, or delete libraries on your device or in your iCloud account. Deletion and device failure can cause data loss. Keep your own copies of important information.",
             "Calendar stores the exported events. When you turn off export, you can choose to delete the Reading calendar. You can manage exported events in Calendar after deleting iLoveBook.",
-            "Disconnecting WeRead removes the saved key and stops requests. Previously saved notes remain available offline. Remove local notes for an individual book, or go to Settings → WeRead to clear source records, links, and notes kept by all connections. Imported books stay in your library when source records are cleared and can be deleted separately from Book Details. These actions do not delete the originals in WeRead. A replacement key creates a separate connection and does not merge notes from different connections. Keychain items may survive app deletion. If you want to remove the key before deleting the app, disconnect first. The key is stored for this device only and is accessible only while the device is unlocked."
+            "Disconnecting WeRead removes the saved key and stops requests. Previously saved notes remain available offline. Remove local notes for an individual book, or go to Settings → WeRead to clear source records, links, and notes kept by all connections. Imported books stay in your library when source records are cleared and can be deleted separately from Book Details. These actions do not delete the originals in WeRead. A replacement key creates a separate connection and does not merge notes from different connections. Keychain items may survive app deletion. If you want to remove the key before deleting the app, disconnect first. The key is stored for this device only and is accessible only while the device is unlocked.",
+            "Disconnecting Kindle deletes the Amazon sign-in, cookies, and web data this app keeps on the current device and stops reading. Previously saved highlights remain available offline. Remove one book’s Kindle highlights from its notes page, or go to Settings → Kindle to clear all of them. Imported books stay in your library and can be deleted separately from Book Details. These actions do not delete the originals on Amazon.",
+            "Disconnecting Goodreads deletes the Goodreads sign-in, cookies, and web data this app keeps on the current device and stops automatic syncing. Imported books and their source records stay. Deleting a book also deletes its source record. These actions do not delete the originals on Goodreads."
           ],
           "bullets": []
         },
@@ -126,7 +148,9 @@
             "There is no separate switch for online lookup or automatic cover downloads. To avoid catalog and image requests, use saved data offline and avoid opening external webpages or sending email. Online lookup and cover downloads will be unavailable. Avoid entering sensitive information unrelated to book lookup in the search field.",
             "Manage iLoveBook’s iCloud access in iOS Settings under Apple Account → iCloud. Calendar export is off by default. Pro members can turn them on or off in the app’s Settings. You can revoke Calendar permission in iOS Settings. Notifications and Live Activities can be disabled in iOS Settings.",
             "To access, obtain, correct, or delete personal information you sent to us by email, or to object to how it is handled, contact yesiyang@outlook.com. We will verify and respond to your request under applicable law and will never ask for your full library. This policy does not limit other rights you have under applicable law.",
-            "WeRead is entirely optional. You obtain a connection key from the official page and enter it yourself. Verification accesses an overview of your notes. You can then open shelf import and choose books, audiobooks, and destination categories. Import checks for duplicate editions and preserves manually entered data for existing books. You can also link a local book to its matching WeRead edition. Opening a linked notebook or requesting a refresh retrieves that book’s highlights and thoughts. Failed or incomplete requests leave the last successfully saved content in place."
+            "WeRead is entirely optional. You obtain a connection key from the official page and enter it yourself. Verification accesses an overview of your notes. You can then open shelf import and choose books, audiobooks, and destination categories. Import checks for duplicate editions and preserves manually entered data for existing books. You can also link a local book to its matching WeRead edition. Opening a linked notebook or requesting a refresh retrieves that book’s highlights and thoughts. Failed or incomplete requests leave the last successfully saved content in place.",
+            "Kindle is entirely optional. You choose your account’s region, which books to import, and which library book each belongs to. Highlights are not read for books you leave out.",
+            "Goodreads is entirely optional. You can choose which shelves to import, leave out single books, change how books are categorized, undo books that were added automatically, and disconnect at any time."
           ],
           "bullets": []
         },
@@ -175,7 +199,7 @@
         {
           "title": "Purpose and Acceptable Use",
           "paragraphs": [
-            "iLoveBook lets you add and edit personal library entries, organize categories, arrange shelves, look up books, fill in missing covers, track reading, and sync devices with your iCloud account. You can also export reading sessions to Calendar. The app does not currently provide full-text ebook reading, book sales, or social publishing. Your library is stored on your device and in your own iCloud account.",
+            "iLoveBook lets you add and edit personal library entries, organize categories, arrange shelves, look up books, fill in missing covers, track reading, and sync devices with your iCloud account. You can also export reading sessions to Calendar. You can import DRM-free, reflowable EPUB files you have the right to use, read them on your device, highlight passages, and take notes. The app does not sell books or publish to social networks. Your library is stored on your device and in your own iCloud account.",
             "Use the app legally on devices you are authorized to use. Follow applicable laws, Apple’s usage rules, and the terms of third-party services."
           ],
           "bullets": [
@@ -188,8 +212,8 @@
           "title": "Your Content and Third-Party Rights",
           "paragraphs": [
             "Rights in the library details and custom text you enter remain with you or the applicable rights holder. Using iLoveBook does not transfer ownership of that content to the developer. The app processes and stores it on your device to provide its features.",
-            "Book titles, author information, publisher details, cover images, fonts, trademarks, and other third-party materials are subject to their corresponding rights and licenses. Viewing or saving catalog information or covers does not give you any right to publish, sell, redistribute, or otherwise use them beyond their original license. This use does not create an official partnership or endorsement between iLoveBook and WeRead, NeoDB, Open Library, or book publishers.",
-            "The app uses Nuke 13.2.0 for image loading and caching under the MIT License. The full copyright and license text are available under Open Source Licenses in Settings. The software license does not change who owns book covers or other content."
+            "Book titles, author information, publisher details, cover images, fonts, trademarks, and other third-party materials are subject to their corresponding rights and licenses. Viewing or saving catalog information or covers does not give you any right to publish, sell, redistribute, or otherwise use them beyond their original license. This use does not create an official partnership or endorsement between iLoveBook and WeRead, Amazon, Goodreads, NeoDB, Open Library, or book publishers.",
+            "The reader uses Readium Swift Toolkit 3.11.1 (BSD-3-Clause). Image loading and caching use Nuke 13.2.0 (MIT). The reading fonts Noto Serif SC and LXGW WenKai use the SIL Open Font License 1.1; KingHwa OldSong is licensed free for commercial use by its author, TerryWang, is not open source, and the app only provides the unmodified original file. See Open Source Licenses in Settings for copyright notices and license terms. These licenses do not grant rights to ebook text, translations, or covers."
           ],
           "bullets": []
         },
@@ -198,7 +222,9 @@
           "paragraphs": [
             "The app looks up publicly available book information online to help you organize your personal library. Online searches, ISBN lookups, and cover downloads rely on third-party data. The app distinguishes works from individual editions. Fields such as page count remain unknown if they cannot be confirmed. Results for the same ISBN can still conflict. In that case, check the options or enter the details manually. Versions may differ or have missing or inaccurate author, publisher, page count, year, or cover data. Check the information before adding or using it. You can correct editable book details in the app.",
             "Library search automatically looks up books online. The app may download missing covers after you save books or open the app. It saves only JPEG covers and does not update the ISBN, publisher, publication year, page count, or spine color in the background. For information sent, recipients, and controls, see the Privacy Policy. Third parties may limit requests, pause service, change APIs, or be unavailable in some areas. We cannot guarantee that every lookup or download succeeds. Manual entry remains available.",
-            "The optional WeRead connection relies on the official personal key and API. Verify your edition and comply with WeRead’s rules. You can choose books to import from the shelf and retrieve personal highlights and thoughts. The feature does not edit the original WeRead content or export ebook text. API changes, expired keys, or access restrictions can prevent retrieval. Previously saved content stays available if a request fails. Real-time updates are not guaranteed."
+            "The optional WeRead connection relies on the official personal key and API. Verify your edition and comply with WeRead’s rules. You can choose books to import from the shelf and retrieve personal highlights and thoughts. The feature does not edit the original WeRead content or export ebook text. API changes, expired keys, or access restrictions can prevent retrieval. Previously saved content stays available if a request fails. Real-time updates are not guaranteed.",
+            "The optional Kindle connection reads the Kindle notebook page of your own Amazon account. Amazon does not provide a public API for this and has not endorsed the feature. Check and comply with Amazon’s terms of use. The feature does not change content on Amazon or export ebook text. A publisher’s export limit can leave some highlights without their text or cut short. Page changes, an expired sign-in, or access restrictions can prevent retrieval. Previously saved content stays available if a request fails.",
+            "The optional Goodreads connection uses the library export that Goodreads offers to account holders. Goodreads has not endorsed the feature. Check and comply with Goodreads’ terms of use. Goodreads may limit how often an export can be made, in which case the app uses the last one. Page changes, an expired sign-in, or access restrictions can prevent syncing. Your existing books are not affected if a sync fails."
           ],
           "bullets": []
         },
